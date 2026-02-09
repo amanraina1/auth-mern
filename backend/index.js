@@ -8,9 +8,11 @@ dotenv.config();
 const app = express();
 const PORT = process.env.PORT || 5000;
 
+// middlewares
+app.use(express.json()); // allow us to parse request body
 app.use("/api/auth", authRoutes);
 
-app.listen(PORT, () => {
-  connectDB();
+app.listen(PORT, async () => {
+  await connectDB();
   console.log("Server is running at port: ", PORT);
 });
